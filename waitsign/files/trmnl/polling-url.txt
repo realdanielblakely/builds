@@ -1,0 +1,4 @@
+https://api.themeparks.wiki/v1/entity/{{ park_id }}
+{% assign ids = ride_ids | split: "," %}
+{% for id in ids limit: 5 %}https://api.themeparks.wiki/v1/entity/{{ id | strip }}/live
+{% endfor %}

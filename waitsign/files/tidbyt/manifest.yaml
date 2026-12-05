@@ -1,0 +1,6 @@
+---
+id: wait-sign
+name: Wait Sign
+summary: Ride waits and countdown
+desc: Cycles through up to six theme park rides with live standby waits from ThemeParks.wiki, then counts down to your trip.
+author: Blakely family

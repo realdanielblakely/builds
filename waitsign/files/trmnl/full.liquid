@@ -1,0 +1,63 @@
+<div class="layout layout--row layout--top gap--large">
+  <div class="columns">
+    <div class="column" style="flex: 1.4;">
+      {% for i in (1..5) %}
+        {% capture key %}IDX_{{ i }}{% endcapture %}
+        {% assign r = [key] %}
+        {% if r %}
+          {% assign live = r.liveData | first %}
+          {% assign idx0 = i | minus: 1 %}
+          {% assign name = labels[idx0] | strip %}
+          {% if name == blank %}{% assign name = live.name | default: r.name %}{% endif %}
+          {% assign wait = live.queue.STANDBY.waitTime %}
+          <div class="flex flex--row flex--between w--full" style="padding: 6px 0; border-bottom: 1px solid #000;">
+            <div class="flex flex--col" style="align-items: flex-start;">
+              <span class="title">{{ name | truncate: 24 }}</span>
+              {% if live == nil %}
+                <span class="label label--small">Not running today</span>
+              {% elsif live.status == "OPERATING" %}
+                <span class="label label--small">Standby wait</span>
+              {% elsif live.status == "DOWN" %}
+                <span class="label label--small">Temporarily down</span>
+              {% elsif live.status == "REFURBISHMENT" %}
+                <span class="label label--small">Closed for refurbishment</span>
+              {% else %}
+                <span class="label label--small">Closed</span>
+              {% endif %}
+            </div>
+            {% if live.status == "OPERATING" and wait != nil %}
+              <span class="value value--tnums">{{ wait }} min</span>
+            {% elsif live.status == "OPERATING" %}
+              <span class="value value--small">OPEN</span>
+            {% elsif live.status == "DOWN" %}
+              <span class="label label--inverted">DOWN</span>
+            {% else %}
+              <span class="label label--inverted">CLOSED</span>
+            {% endif %}
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="column">
+      <div class="flex flex--col flex--center-x">
+        <div class="flex flex--col flex--center-x">
+          <span class="label label--underline">{{ s.trip_name | default: "Our trip" }}</span>
+          {% if days_left == "" %}
+            <span class="description">Set a trip date in the plugin settings.</span>
+          {% elsif days_left > 0 %}
+            <span class="value value--xxxlarge value--tnums">{{ days_left }}</span>
+            <span class="title">{% if days_left == 1 %}day to go{% else %}days to go{% endif %}</span>
+          {% elsif days_left == 0 %}
+            <span class="value value--xlarge">TODAY!</span>
+          {% else %}
+            <span class="title">Hope it was magical.</span>
+          {% endif %}
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+<div class="title_bar">
+  <span class="title">{{ park_name }} wait times</span>
+  <span class="instance">Powered by ThemeParks.wiki</span>
+</div>

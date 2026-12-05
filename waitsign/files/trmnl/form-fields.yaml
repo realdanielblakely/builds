@@ -1,0 +1,24 @@
+- keyname: park_id
+  field_type: string
+  name: Park ID
+  description: ThemeParks.wiki park id. Magic Kingdom is 75ea578a-adc8-4116-a54d-dccb60765ef9. See PARK-AND-RIDE-IDS.md.
+  default: 75ea578a-adc8-4116-a54d-dccb60765ef9
+- keyname: ride_ids
+  field_type: string
+  name: Ride IDs
+  description: Up to 5 ride ids, separated by commas, no spaces needed.
+  default: b2260923-9315-40fd-9c6b-44dd811dbe64,9d4d5229-7142-44b6-b4fb-528920969a2c,86a41273-5f15-4b54-93b6-829f140e5161,2551a77d-023f-4ab1-9a19-8afec0190f39,5a43d1a7-ad53-4d25-abfe-25625f0da304
+- keyname: ride_labels
+  field_type: string
+  name: Ride labels
+  description: Optional short names in the same order, separated by commas. Leave blank to use the official names.
+  optional: true
+  default: Space Mountain,Seven Dwarfs,Peter Pan,Haunted Mansion,TRON
+- keyname: trip_name
+  field_type: string
+  name: Trip name
+  default: Walt Disney World
+- keyname: trip_date
+  field_type: date
+  name: Trip date
+  description: First day of the trip. Used for the countdown.

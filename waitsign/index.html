@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wait Sign: live ride waits on your gadgets</title>
+<meta name="description" content="Live theme park ride waits and a trip countdown on a Cheap Yellow Display, a TRMNL and a Tidbyt. Install from this page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Roboto:wght@700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+</head>
+<body>
+
+<header class="bar">
+  <div class="wrap">
+    <a href="../">Blakely Builds</a>
+    <nav>
+      <a href="#cyd">CYD</a>
+      <a href="#trmnl">TRMNL</a>
+      <a href="#tidbyt">Tidbyt</a>
+      <a href="#rides">Pick rides</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="hero-copy">
+      <h1>Wait Sign</h1>
+      <p class="lead">Live ride waits and a countdown to the next trip, on the gadgets already on your desk.</p>
+      <div class="devices">
+        <a href="#cyd">2 CYD boards</a>
+        <a href="#trmnl">TRMNL</a>
+        <a href="#tidbyt">Tidbyt</a>
+      </div>
+    </div>
+    <div class="hero-device">
+      <div class="cyd" aria-label="A Cheap Yellow Display showing live ride waits">
+        <div class="screen" id="live-screen">
+          <div class="scr">
+            <div class="scr-head">Wait Sign</div>
+            <div class="scr-body"><span class="scr-word" style="color:var(--grey);font-size:8cqw">Checking the line...</span></div>
+          </div>
+        </div>
+        <span class="usb"></span>
+      </div>
+      <p class="screen-note" id="live-note">These are today's real waits, pulled live while you look at this page.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CYD ================= -->
+<section class="section" id="cyd">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>Cheap Yellow Display</h2>
+      <p>Each board becomes a color sign that rotates through a welcome screen, your rides, the countdown and a clock. Tap the screen to skip ahead.</p>
+      <span class="tag">About 5 minutes per board</span>
+    </div>
+    <div class="main">
+      <h3>Install it from this page</h3>
+      <ol class="steps">
+        <li>Use <strong>Chrome or Edge on a computer</strong>. Safari, Firefox and phones can't talk to the board.</li>
+        <li>Plug the board in with a USB cable that carries data. Some cables only charge; if nothing shows up in the next step, try another.</li>
+        <li>Click <strong>Install Wait Sign</strong>, pick the port that appears (often "USB Serial" or "CH340") and click Connect. The first time, say yes when it offers to erase the board.</li>
+        <li>When it asks for Wi-Fi, pick your home network and type the password. The password goes straight to the board over the cable. The network has to be 2.4 GHz.</li>
+        <li>The sign restarts and the first waits show up within about half a minute. Then do the second board.</li>
+      </ol>
+
+      <div class="install-row">
+        <esp-web-install-button manifest="firmware/manifest-ili9341.json">
+          <button slot="activate" class="btn">Install Wait Sign</button>
+          <span slot="unsupported" class="unsupported">To install, open this page in Chrome or Edge on a computer. This browser can't reach USB devices.</span>
+          <span slot="not-allowed" class="unsupported">This page has to be opened over https to install.</span>
+        </esp-web-install-button>
+      </div>
+
+      <div class="callout">
+        <p><strong>Screen stays white, or the colors look wrong?</strong> CYD boards come in a few versions that look the same but use different screens. Install one of these instead. When it asks about erasing, say <strong>no</strong> so the board keeps its Wi-Fi and settings.</p>
+        <div class="install-row" style="margin:12px 0 0">
+          <esp-web-install-button manifest="firmware/manifest-st7789.json">
+            <button slot="activate" class="btn small">ST7789 screen (boards with USB-C)</button>
+            <span slot="unsupported"></span><span slot="not-allowed"></span>
+          </esp-web-install-button>
+          <esp-web-install-button manifest="firmware/manifest-ili9342.json">
+            <button slot="activate" class="btn small">ILI9342 screen</button>
+            <span slot="unsupported"></span><span slot="not-allowed"></span>
+          </esp-web-install-button>
+        </div>
+      </div>
+
+      <h3>Change the rides and the trip date</h3>
+      <p>No reinstall needed. The welcome screen shows a <strong>Settings</strong> address at the bottom, like <code>http://192.168.1.57</code>. Open it on any phone or computer on the same Wi-Fi.</p>
+      <ol class="steps">
+        <li>Paste ride IDs into <strong>Ride 1 ID</strong> to <strong>Ride 6 ID</strong>. The <a href="#rides">ride picker</a> below gives you the IDs. Clear a field to drop that slot.</li>
+        <li>Give each ride a short <strong>label</strong>, or leave it blank to use the official name.</li>
+        <li>Set <strong>Trip name</strong>, <strong>Trip date</strong> (written like 2027-06-01) and <strong>Welcome line 2</strong>.</li>
+        <li>Changes save on the board right away. Press <strong>Refresh wait times now</strong> to see them.</li>
+      </ol>
+      <p>Each board is set up on its own, so one can follow Magic Kingdom and the other EPCOT.</p>
+
+      <h3>Updates arrive by themselves</h3>
+      <p>Every 6 hours the sign checks this site for a newer version. When there is one, the welcome screen says <strong>Update ready</strong>, and the settings page shows an <strong>Install</strong> button under Firmware. Your rides and Wi-Fi stay put.</p>
+
+      <h3>If something's off</h3>
+      <table class="trouble">
+        <tr><th>The Install window can't find the board</th><td>Try another cable. Install the <a href="https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html">CH340 driver</a> (Mac) and restart Chrome. Or hold the <strong>BOOT</strong> button on the back while you click Connect.</td></tr>
+        <tr><th>It never asked for Wi-Fi</th><td>Power the board from any USB charger. It makes its own network called <strong>WaitSign Setup</strong>. Join it from a phone, and a page pops up where you pick your home Wi-Fi.</td></tr>
+        <tr><th>"Checking the line..." for a long time</th><td>The board can't reach the internet yet. Check the Wi-Fi, then press <strong>Refresh wait times now</strong> in Settings.</td></tr>
+        <tr><th>A ride always says CLOSED</th><td>Normal at night and on days it isn't running. If it never changes, check the ID with the picker below.</td></tr>
+        <tr><th>"OPEN, no posted wait"</th><td>That ride doesn't post a standby time (walk-on or boarding group). Pick another.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= TRMNL ================= -->
+<section class="section band" id="trmnl">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>TRMNL</h2>
+      <p>Five favorite rides, big and readable on e-ink, next to the countdown. It refreshes every 15 minutes, which is plenty for waits.</p>
+      <span class="tag">Nothing to flash</span>
+    </div>
+    <div class="main">
+      <h3>Quickest: the community recipe</h3>
+      <p>Someone already published a free one that shows a whole park. Open <a href="https://trmnl.com/recipes/parks-wait-time-display-66418">Parks Wait Time Display</a> while signed in to TRMNL, install it, pick the park and add it to a playlist. It has no favorites list or countdown.</p>
+
+      <h3>Ours: favorites plus the countdown</h3>
+      <figure class="fig">
+        <img src="img/trmnl-full.png" width="800" height="480" alt="TRMNL screen listing five rides with their waits and a 178 day countdown">
+      </figure>
+      <div class="callout"><p>TRMNL only allows custom plugins with its <strong>Developer add-on</strong> (or a BYOD license). If your account doesn't have it, use the recipe above.</p></div>
+      <ol class="steps">
+        <li>On trmnl.com go to <strong>Plugins</strong>, then <strong>Private Plugin</strong>, then <strong>Add new</strong>. Name it Wait Sign.</li>
+        <li>Set <strong>Strategy</strong> to Polling and <strong>Polling Verb</strong> to GET.</li>
+        <li>Copy the form fields below into <strong>Form Fields</strong> and click Save.</li>
+        <li>Copy the polling URLs into <strong>Polling URL(s)</strong> exactly as they are.</li>
+        <li>Fill in the form. Ride IDs and labels go comma separated, in the same order; the <a href="#rides">ride picker</a> makes both lines for you. Pick the trip date and save.</li>
+        <li>Click <strong>Edit Markup</strong> and copy each layout into its tab. Then <strong>Force Refresh</strong> and add it to a playlist.</li>
+      </ol>
+      <div id="trmnl-files"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Tidbyt ================= -->
+<section class="section band" id="tidbyt" style="padding-top:0">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>Tidbyt</h2>
+      <p>Tidbyt was bought by Modal in 2024 and its cloud is flaky now, so start with the app that's already in its store.</p>
+      <span class="tag">Start with the Tidbyt app</span>
+    </div>
+    <div class="main">
+      <h3>Easiest: Park Time, in the Tidbyt app</h3>
+      <ol class="steps">
+        <li>Open the Tidbyt app and tap <strong>+</strong> to add an app.</li>
+        <li>Search for <strong>Park Time</strong>. It uses the same wait-time feed as everything here.</li>
+        <li>Destination: Walt Disney World. Then pick a ride for its wait.</li>
+        <li>Each copy shows one ride, so add a copy per favorite.</li>
+      </ol>
+
+      <h3>Ours: six rides and the countdown in one app</h3>
+      <figure class="fig pixel">
+        <img src="img/tidbyt-frames.png" width="650" height="675" alt="Tidbyt frames: six rides with colored waits, a 178 days to go countdown and the data credit">
+        <figcaption>Each screen holds for 2 seconds. Waits are colored green, yellow, orange or red by length.</figcaption>
+      </figure>
+      <p>A stock Tidbyt can't run custom apps right now: Tidbyt's push service has been failing on their end. Two ways around it, both of which replace the Tidbyt firmware (you can go back later):</p>
+      <ul>
+        <li><a href="https://www.heyniblet.com/install"><strong>Niblet</strong></a>, free and hosted. It installs from Chrome, then you add <code>waitsign.star</code> as a custom app in the Niblet phone app.</li>
+        <li><a href="https://github.com/tronbyt/server"><strong>Tronbyt</strong></a>, which you run yourself on a Raspberry Pi or in Docker. Upload <code>waitsign.star</code> as a custom app.</li>
+      </ul>
+      <div class="install-row">
+        <a class="btn" href="files/tidbyt/waitsign.star" download>Download waitsign.star</a>
+        <a class="btn small" href="files/tidbyt/push-to-tidbyt.sh" download>Push script</a>
+      </div>
+      <p>To change the rides, edit them in the app's settings once it's installed, using IDs from the picker below.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Ride picker ================= -->
+<section class="section" id="rides">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>Pick your rides</h2>
+      <p>Tick up to six. The box at the bottom gives you the IDs for the CYD settings page and both lines for the TRMNL form.</p>
+      <span class="tag">Walt Disney World</span>
+    </div>
+    <div class="main">
+      <div class="picker" id="picker"><p>Loading rides...</p></div>
+      <div class="picked" id="picked"><p class="empty">Tick some rides above.</p></div>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>Wait times come from <a href="https://themeparks.wiki">ThemeParks.wiki</a>, a free public feed. It's free as long as the credit stays on screen, so every design keeps it. Please don't remove it.</p>
+    <p>Wait times are whatever the parks post. Ride names are Disney trademarks; this is a family project, not affiliated with or endorsed by Disney or ThemeParks.wiki.</p>
+    <p>Want the source? <a href="files/waitsign-kit.zip">Download the whole kit</a> (ESPHome config, Tidbyt app, TRMNL markup and the README).</p>
+  </div>
+</footer>
+
+<script src="app.js"></script>
+</body>
+</html>

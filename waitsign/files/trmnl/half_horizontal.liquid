@@ -1,0 +1,39 @@
+<div class="layout layout--row gap--medium">
+  <div class="columns">
+    <div class="column">
+      {% for i in (1..4) %}
+        {% capture key %}IDX_{{ i }}{% endcapture %}
+        {% assign r = [key] %}
+        {% if r %}
+          {% assign live = r.liveData | first %}
+          {% assign idx0 = i | minus: 1 %}
+          {% assign name = labels[idx0] | strip %}
+          {% if name == blank %}{% assign name = live.name | default: r.name %}{% endif %}
+          {% assign wait = live.queue.STANDBY.waitTime %}
+          <div class="flex flex--row flex--between w--full">
+            <span class="label">{{ name | truncate: 22 }}</span>
+            <span class="label">
+              {% if live.status == "OPERATING" and wait != nil %}{{ wait }} min{% elsif live.status == "OPERATING" %}Open{% elsif live.status == "DOWN" %}DOWN{% else %}CLOSED{% endif %}
+            </span>
+          </div>
+        {% endif %}
+      {% endfor %}
+    </div>
+    <div class="column">
+      <div class="flex flex--col flex--center-x">
+        {% if days_left != "" and days_left > 0 %}
+          <span class="value value--xlarge value--tnums">{{ days_left }}</span>
+          <span class="label">days to {{ s.trip_name | default: "the trip" | truncate: 18 }}</span>
+        {% elsif days_left == 0 %}
+          <span class="value value--large">TODAY!</span>
+        {% else %}
+          <span class="label">{{ park_name }}</span>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+</div>
+<div class="title_bar">
+  <span class="title">Wait times</span>
+  <span class="instance">ThemeParks.wiki</span>
+</div>

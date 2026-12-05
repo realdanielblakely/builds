@@ -1,0 +1,18 @@
+{% comment %}
+  Wait Sign for TRMNL. Data: ThemeParks.wiki (free, credit required).
+  IDX_0 is the park. IDX_1 to IDX_5 are the rides, in the order of Ride IDs.
+{% endcomment %}
+{% assign s = trmnl.plugin_settings.custom_fields_values %}
+{% assign labels = s.ride_labels | default: "" | split: "," %}
+{% assign park_name = IDX_0.name | default: "Theme park" %}
+
+{% comment %} Countdown in whole days, in the user's time zone. {% endcomment %}
+{% assign days_left = "" %}
+{% if s.trip_date and s.trip_date != "" %}
+  {% assign offset = trmnl.user.utc_offset | default: 0 %}
+  {% assign now_local = "now" | date: "%s" | plus: offset %}
+  {% assign today = now_local | date: "%Y-%m-%d" %}
+  {% assign today_s = today | date: "%s" | plus: 0 %}
+  {% assign trip_s = s.trip_date | date: "%s" | plus: 0 %}
+  {% assign days_left = trip_s | minus: today_s | plus: 43200 | divided_by: 86400 %}
+{% endif %}
