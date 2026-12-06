@@ -1,6 +1,6 @@
 {
   "name": "Wait Sign, ILI9341 screen (most boards)",
-  "version": "1.2.1",
+  "version": "1.2.2",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 20,
   "builds": [
@@ -8,8 +8,8 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "waitsign-cyd-ili9341.ota.bin",
-        "md5": "23e67c1a722ad1ad0699a20fb40ae64e",
-        "summary": "Wait Sign 1.2.1",
+        "md5": "5d243ebb76978a95dd1d9a8f2cc1892f",
+        "summary": "Wait Sign 1.2.2",
         "release_url": "https://realdanielblakely.github.io/builds/waitsign/"
       },
       "parts": [
