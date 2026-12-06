@@ -56,7 +56,7 @@
   <div class="wrap grid">
     <div class="side">
       <h2>Cheap Yellow Display</h2>
-      <p>Each board becomes a color sign that rotates through a welcome screen, your rides, the countdown and a clock. Tap the screen to skip ahead.</p>
+      <p>Each board becomes a color sign that rotates through a welcome screen, your rides, the countdown and a clock. Tap the screen to skip ahead. Rides, colors and screens are all picked from your phone.</p>
       <span class="tag">About 5 minutes per board</span>
     </div>
     <div class="main">
@@ -91,26 +91,27 @@
         </div>
       </div>
 
-      <h3>Change the rides and the trip date</h3>
-      <p>No reinstall needed. The welcome screen shows a <strong>Settings</strong> address at the bottom, like <code>http://192.168.1.57</code>. Open it on any phone or computer on the same Wi-Fi.</p>
+      <h3>Change it from your phone</h3>
+      <p>No reinstall needed. The welcome screen shows an address at the bottom, like <code>http://192.168.1.57</code>. Open it on a phone on the same Wi-Fi and you get the sign's editor, with a live preview at the top.</p>
       <ol class="steps">
-        <li>Paste ride IDs into <strong>Ride 1 ID</strong> to <strong>Ride 6 ID</strong>. The <a href="#rides">ride picker</a> below gives you the IDs. Clear a field to drop that slot.</li>
-        <li>Give each ride a short <strong>label</strong>, or leave it blank to use the official name.</li>
-        <li>Set <strong>Trip name</strong>, <strong>Trip date</strong> (written like 2027-06-01) and <strong>Welcome line 2</strong>.</li>
-        <li>Changes save on the board right away. Press <strong>Refresh wait times now</strong> to see them.</li>
+        <li><strong>Rides:</strong> pick a park and tap <strong>Add</strong> next to any ride. The list shows every ride with a live wait right now, for Disney and a lot of other parks. Keep anywhere from 1 to 12, use the arrows to change the order, and rename them to whatever fits.</li>
+        <li><strong>Trip:</strong> type the welcome line, trip name and date.</li>
+        <li><strong>Colors:</strong> tap a look (Park Sign, Castle, Haunted and more), or make your own. You can also change how many minutes count as green, yellow or orange, and the brightness.</li>
+        <li><strong>Screens:</strong> one big ride at a time, or a list of five per screen. Set how long each screen stays up and turn the welcome, countdown and clock on or off.</li>
+        <li>Tap <strong>Save to sign</strong>. The sign switches over in a few seconds and keeps it through unplugging.</li>
       </ol>
       <p>Each board is set up on its own, so one can follow Magic Kingdom and the other EPCOT.</p>
 
       <h3>Updates arrive by themselves</h3>
-      <p>Every 6 hours the sign checks this site for a newer version. When there is one, the welcome screen says <strong>Update ready</strong>, and the settings page shows an <strong>Install</strong> button under Firmware. Your rides and Wi-Fi stay put.</p>
+      <p>Every 6 hours the sign checks this site for a newer version. When there is one, the welcome screen says <strong>Update ready</strong>, and the editor shows an <strong>Install update</strong> button. Your rides and Wi-Fi stay put. (One exception: version 1.2 brought the new editor, so a sign set up on 1.1 goes back to the starting rides once and needs them picked again.)</p>
 
       <h3>If something's off</h3>
       <table class="trouble">
         <tr><th>The Install window can't find the board</th><td>Try another cable. Install the <a href="https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html">CH340 driver</a> (Mac) and restart Chrome. Or hold the <strong>BOOT</strong> button on the back while you click Connect.</td></tr>
         <tr><th>It never asked for Wi-Fi</th><td>Power the board from any USB charger. It makes its own network called <strong>WaitSign Setup</strong>. Join it from a phone, and a page pops up where you pick your home Wi-Fi.</td></tr>
-        <tr><th>"Checking the line..." for a long time</th><td>The board can't reach the internet yet. Check the Wi-Fi, then press <strong>Refresh wait times now</strong> in Settings.</td></tr>
-        <tr><th>A ride always says CLOSED</th><td>Normal at night and on days it isn't running. If it never changes, check the ID with the picker below.</td></tr>
-        <tr><th>"OPEN, no posted wait"</th><td>That ride doesn't post a standby time (walk-on or boarding group). Pick another.</td></tr>
+        <tr><th>"Checking the line..." for a long time</th><td>The board can't reach the internet yet. Check the Wi-Fi, then tap <strong>Refresh waits now</strong> in the editor.</td></tr>
+        <tr><th>A ride always says CLOSED</th><td>Normal at night and on days it isn't running. If it never changes, remove it in the editor and add it again from the list.</td></tr>
+        <tr><th>"OPEN, no posted wait"</th><td>That ride doesn't post a standby time (walk-on or boarding group). Pick another in the editor.</td></tr>
       </table>
     </div>
   </div>
@@ -187,7 +188,7 @@
   <div class="wrap grid">
     <div class="side">
       <h2>Pick your rides</h2>
-      <p>Tick up to six. The box at the bottom gives you the IDs for the CYD settings page and both lines for the TRMNL form.</p>
+      <p>For the TRMNL and Tidbyt. Tick up to six and the box at the bottom gives you both lines for the TRMNL form. (The CYD sign has this list built into its editor.)</p>
       <span class="tag">Walt Disney World</span>
     </div>
     <div class="main">
