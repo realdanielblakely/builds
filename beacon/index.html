@@ -1,0 +1,266 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Band Beacon: light up MagicBand+ bands at home</title>
+<meta name="description" content="Turn a Cheap Yellow Display into a home beacon that makes MagicBand+ bands glow and buzz. Install from this page.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,400..900&family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../assets/site.css">
+<script type="module" src="https://unpkg.com/esp-web-tools@10.5.2/dist/web/install-button.js?module"></script>
+</head>
+<body class="beacon">
+
+<header class="bar">
+  <div class="wrap">
+    <a href="../">Blakely Builds</a>
+    <nav>
+      <a href="#install">Install</a>
+      <a href="#use">Use it</a>
+      <a href="#timers">Timers</a>
+      <a href="#hooks">Hook it up</a>
+    </nav>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap grid">
+    <div class="hero-copy">
+      <h1>Band Beacon</h1>
+      <p class="lead">Make MagicBand+ bands glow and buzz from home. Big buttons on a Cheap Yellow Display, a remote on your phone, and timers for dinner and bedtime.</p>
+      <div class="devices">
+        <a href="#install">One spare CYD</a>
+        <a href="#use">MagicBand+ bands</a>
+      </div>
+    </div>
+    <div class="hero-device">
+      <div class="cyd" aria-label="A Cheap Yellow Display showing the beacon's nine buttons">
+        <div class="screen">
+          <div class="bscr">
+            <div class="bscr-top">Band Beacon <span id="demo-status">Ready</span></div>
+            <div class="bscr-grid" id="demo-grid">
+              <button class="k-rainbow" data-k="rainbow" data-glow="#E8D44A"><b>Rainbow</b></button>
+              <button class="k-red" data-k="red" data-glow="#FF4A4F">Red</button>
+              <button class="k-green" data-k="green" data-glow="#3BD47F">Green</button>
+              <button class="k-blue" data-k="blue" data-glow="#4F7BFF">Blue</button>
+              <button class="k-purple" data-k="purple" data-glow="#B66CFF">Purple</button>
+              <button class="k-buzz" data-k="buzz" data-glow="#FFFFFF">Buzz</button>
+              <button class="k-goodnight" data-k="goodnight" data-glow="#8D7BD6">Goodnight</button>
+              <button class="k-party" data-k="party" data-glow="#FF5FB0">Party</button>
+              <button class="k-phone" data-k="phone">Phone</button>
+            </div>
+          </div>
+        </div>
+        <span class="usb"></span>
+      </div>
+      <div class="band-demo"><span class="dot" id="demo-band"></span><span id="demo-note">Tap a button to see what a band does.</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Install ================= -->
+<section class="section" id="install">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>Install</h2>
+      <p>Use a board that isn't running a Wait Sign. The beacon needs the board's Bluetooth radio full time, so it gets its own.</p>
+      <span class="tag">About 5 minutes</span>
+    </div>
+    <div class="main">
+      <h3>Install it from this page</h3>
+      <ol class="steps">
+        <li>Use <strong>Chrome or Edge on a computer</strong>. Safari, Firefox and phones can't talk to the board.</li>
+        <li>Plug the board in with a USB cable that carries data. Some cables only charge; if nothing shows up in the next step, try another.</li>
+        <li>Click <strong>Install Band Beacon</strong>, pick the port that appears (often "USB Serial" or "CH340") and click Connect. Say yes when it offers to erase the board.</li>
+        <li>When it asks for Wi-Fi, pick your home network and type the password. The network has to be 2.4 GHz. Wi-Fi is for the phone remote, timers and updates; the screen buttons work without it.</li>
+        <li>The beacon restarts and shows nine buttons. Now <a href="#use">try one band</a>.</li>
+      </ol>
+
+      <div class="install-row">
+        <esp-web-install-button manifest="firmware/manifest-ili9341.json">
+          <button slot="activate" class="btn">Install Band Beacon</button>
+          <span slot="unsupported" class="unsupported">To install, open this page in Chrome or Edge on a computer. This browser can't reach USB devices.</span>
+          <span slot="not-allowed" class="unsupported">This page has to be opened over https to install.</span>
+        </esp-web-install-button>
+      </div>
+
+      <div class="callout">
+        <p><strong>Screen stays white, or the colors look wrong?</strong> CYD boards come in a few versions that look the same but use different screens. Install one of these instead, and say <strong>no</strong> to erasing so the board keeps its Wi-Fi.</p>
+        <div class="install-row" style="margin:12px 0 0">
+          <esp-web-install-button manifest="firmware/manifest-st7789.json">
+            <button slot="activate" class="btn small">ST7789 screen (boards with USB-C)</button>
+            <span slot="unsupported"></span><span slot="not-allowed"></span>
+          </esp-web-install-button>
+          <esp-web-install-button manifest="firmware/manifest-ili9342.json">
+            <button slot="activate" class="btn small">ILI9342 screen</button>
+            <span slot="unsupported"></span><span slot="not-allowed"></span>
+          </esp-web-install-button>
+        </div>
+      </div>
+
+      <h3>Updates arrive by themselves</h3>
+      <p>Every 6 hours the beacon checks this site for a newer version. When there is one, the top of the screen says <strong>Update ready</strong> and the settings page shows an <strong>Install</strong> button under Firmware. Timers and Wi-Fi stay put.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Use ================= -->
+<section class="section band" id="use">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>Use it</h2>
+      <p>Only the newer bands with lights (MagicBand+) respond. The older plain MagicBands don't have the radio for it.</p>
+      <span class="tag">Home only, never at the parks</span>
+    </div>
+    <div class="main">
+      <h3>First, try one band</h3>
+      <ol class="steps">
+        <li>Charge the band and wear it or set it within a few feet of the beacon.</li>
+        <li>Tap <strong>Red</strong>. The top of the screen says <strong>Sending 12s</strong>.</li>
+        <li>An awake band turns red in a second or two. A sleeping one can take up to 15 seconds, which is why the beacon keeps sending for 12. Give it a little shake to wake it.</li>
+        <li>Once red works, try the rest. Tap the top bar to stop early.</li>
+      </ol>
+
+      <h3>The nine buttons</h3>
+      <table class="trouble">
+        <tr><th>Rainbow, Red, Green, Blue, Purple</th><td>Colors. They don't buzz unless you turn up <strong>Buzz with colors</strong> in settings.</td></tr>
+        <tr><th>Buzz</th><td>A white flash and a two-second buzz. Good for "dinner's ready."</td></tr>
+        <tr><th>Goodnight</th><td>A soft lavender glow that fades out slowly. No buzz.</td></tr>
+        <tr><th>Party</th><td>About 20 seconds of changing colors and patterns, with a flutter at the start.</td></tr>
+        <tr><th>Phone</th><td>Shows a code to scan. It opens the phone remote, which has the same buttons plus any color you like.</td></tr>
+      </table>
+
+      <h3>Phone remote</h3>
+      <p>Tap <strong>Phone</strong> on the beacon and point your phone's camera at the code, or type the address it shows, like <code>http://192.168.1.57/remote</code>. Add it to your home screen for one-tap access. The phone has to be on the same Wi-Fi.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Timers ================= -->
+<section class="section" id="timers">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>Timers</h2>
+      <p>Three daily timers that remember their settings through power cuts. All three start off.</p>
+      <span class="tag">Set from any phone</span>
+    </div>
+    <div class="main">
+      <ol class="steps">
+        <li>Open the beacon's address without <code>/remote</code>, like <code>http://192.168.1.57</code>. The phone remote's <strong>Timers and settings</strong> link goes there too.</li>
+        <li>Under <strong>Timers</strong>, set a time for <strong>Tink Alert</strong>, <strong>Dinner</strong> or <strong>Bedtime</strong> and turn it on.</li>
+        <li>Pick what each one plays. Tink Alert plays green and gold with a flutter, Dinner plays Buzz and Bedtime plays Goodnight unless you change them.</li>
+      </ol>
+      <p>Times are Eastern. If the family lives in another time zone, ask Daniel for a build with yours.</p>
+
+      <h3>Settings worth knowing</h3>
+      <table class="trouble">
+        <tr><th>Broadcast time</th><td>How long each button keeps sending, 12 seconds to start. If sleeping bands miss it, raise it to 20.</td></tr>
+        <tr><th>Buzz with colors</th><td>0 is off. 1 to 11 pick a buzz pattern: taps, rumbles or a long buzz.</td></tr>
+        <tr><th>Touch: flip</th><td>If tapping one button triggers a different one, turn on a flip switch until taps line up.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Hooks ================= -->
+<section class="section band" id="hooks">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>Hook it up</h2>
+      <p>Optional. Anything on the home network that can open a web address can trigger the bands, and Home Assistant finds the beacon by itself.</p>
+      <span class="tag">For tinkerers</span>
+    </div>
+    <div class="main">
+      <h3>Web addresses</h3>
+      <table class="trouble api-table">
+        <tr><th><code>/command?pattern=party</code></th><td>Any button by name: rainbow, red, green, blue, purple, pink, orange, yellow, white, cyan, lime, buzz, goodnight, party, tink, off.</td></tr>
+        <tr><th><code>/command?pattern=red&amp;vib=3</code></th><td>Add a buzz pattern, 0 to 15.</td></tr>
+        <tr><th><code>/command?color=ff8800</code></th><td>Any color, written as hex.</td></tr>
+        <tr><th><code>/command?pattern=blue&amp;seconds=60</code></th><td>How long the band stays lit, roughly.</td></tr>
+        <tr><th><code>/command?raw=E100E90500260EF5B3</code></th><td>Send an exact code from the protocol notes, minus the leading 8301.</td></tr>
+        <tr><th><code>/command?pattern=stop</code></th><td>Stop sending.</td></tr>
+      </table>
+      <p>Put the beacon's address in front, like <code>http://192.168.1.57/command?pattern=party</code>. It answers with a short JSON note.</p>
+
+      <h3>Home Assistant</h3>
+      <p>It shows up under <strong>Settings, Devices</strong> as a new ESPHome device. Add it and you get every button, the timers and three actions: <strong>play</strong> (a pattern name and a vibration, or -1 for the default), <strong>send_color</strong> (red, green, blue and vibration) and <strong>stop</strong>. For example, buzz the bands when a favorite ride's wait drops under 20 minutes, or play Party when the trip countdown hits zero.</p>
+      <div class="copy"><div class="copy-head"><span>Example automation action</span></div><pre>action: esphome.bandbeacon_xxxxxx_play
+data:
+  pattern: party
+  vibration: -1</pre></div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= Troubleshooting ================= -->
+<section class="section" id="help">
+  <div class="wrap grid">
+    <div class="side">
+      <h2>If something's off</h2>
+    </div>
+    <div class="main">
+      <table class="trouble">
+        <tr><th>The band does nothing</th><td>Check it's a MagicBand+ (it has lights) and charged. Bring it closer, give it a shake and send again. Raise <strong>Broadcast time</strong> to 20.</td></tr>
+        <tr><th>The screen says "Bluetooth error"</th><td>Restart the beacon from settings or unplug it for a few seconds. If it stays, tell Daniel what the settings page's log shows.</td></tr>
+        <tr><th>Taps hit the wrong button</th><td>Use the <strong>Touch: flip</strong> switches in settings. The phone remote works either way.</td></tr>
+        <tr><th>The Install window can't find the board</th><td>Try another cable. Install the <a href="https://www.wch-ic.com/downloads/CH34XSER_MAC_ZIP.html">CH340 driver</a> (Mac) and restart Chrome. Or hold the <strong>BOOT</strong> button on the back while you click Connect.</td></tr>
+        <tr><th>It never asked for Wi-Fi</th><td>Power the board from any USB charger. It makes its own network called <strong>BandBeacon Setup</strong>. Join it from a phone and pick your home Wi-Fi on the page that pops up.</td></tr>
+      </table>
+    </div>
+  </div>
+</section>
+
+<footer class="foot">
+  <div class="wrap">
+    <p>The band codes were worked out and shared by the community at <a href="https://emcot.world/Disney_MagicBand%2B_Bluetooth_Codes">EMCOT</a>, with help from Adafruit's and other open projects. Bands react the same way they do to the light shows in the parks.</p>
+    <p>For home use only. Please never run it in the parks, where it could interfere with the shows. MagicBand and MagicBand+ are Disney trademarks, used here only to say what it works with; this is a family project, not affiliated with or endorsed by Disney.</p>
+    <p>Want the source? <a href="files/bandbeacon-kit.zip">Download the whole kit</a> (ESPHome config, the beacon component, README and test plan).</p>
+  </div>
+</footer>
+
+<script>
+// Picture-only demo: what each button does to a band.
+(function () {
+  var grid = document.getElementById("demo-grid"), band = document.getElementById("demo-band");
+  var status = document.getElementById("demo-status"), note = document.getElementById("demo-note");
+  var NOTES = {
+    rainbow: "Rainbow: an animated sweep of colors.", red: "Red, for about 15 seconds.", green: "Green, for about 15 seconds.",
+    blue: "Blue, for about 15 seconds.", purple: "Purple, for about 15 seconds.", buzz: "A white flash and a two-second buzz.",
+    goodnight: "A soft glow that fades out slowly.", party: "Changing colors for about 20 seconds.",
+    phone: "Shows a code to scan with your phone."
+  };
+  var RAINBOW = ["#FF4A4F", "#F08A24", "#E8D44A", "#3BD47F", "#4F7BFF", "#B66CFF"];
+  var tick = null, count = null;
+  function reset() {
+    clearInterval(tick); clearInterval(count); band.style.opacity = "";
+    band.className = "dot"; band.style.background = ""; band.style.removeProperty("--glow");
+    status.textContent = "Ready"; status.className = "";
+    grid.querySelectorAll("button").forEach(function (b) { b.classList.remove("on"); });
+  }
+  function light(c) { band.style.background = c; band.style.setProperty("--glow", c); band.classList.add("lit"); }
+  grid.addEventListener("click", function (e) {
+    var b = e.target.closest("button"); if (!b) return;
+    reset();
+    var k = b.dataset.k; note.textContent = NOTES[k];
+    if (k === "phone") return;
+    b.classList.add("on");
+    var left = 12; status.textContent = "Sending " + left + "s"; status.className = "busy";
+    if (k === "rainbow" || k === "party") {
+      var i = 0; light(RAINBOW[0]);
+      tick = setInterval(function () { i++; light(RAINBOW[i % RAINBOW.length]); }, k === "party" ? 400 : 700);
+    } else {
+      light(b.dataset.glow);
+      if (k === "buzz") { band.classList.add("buzz"); }
+      if (k === "goodnight") { band.style.opacity = ".7"; }
+    }
+    count = setInterval(function () {
+      left--; if (left <= 0) { reset(); return; }
+      status.textContent = "Sending " + left + "s";
+    }, 1000);
+  });
+})();
+</script>
+</body>
+</html>

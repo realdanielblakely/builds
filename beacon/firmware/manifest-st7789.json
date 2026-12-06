@@ -1,0 +1,23 @@
+{
+  "name": "Band Beacon, ST7789 screen (boards with USB-C)",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 20,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "ota": {
+        "path": "bandbeacon-cyd-st7789.ota.bin",
+        "md5": "183bd901606ca406bddd2f824ac2e47a",
+        "summary": "Band Beacon 1.0.0",
+        "release_url": "https://realdanielblakely.github.io/builds/beacon/"
+      },
+      "parts": [
+        {
+          "path": "bandbeacon-cyd-st7789.factory.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}

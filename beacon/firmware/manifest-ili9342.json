@@ -1,0 +1,23 @@
+{
+  "name": "Band Beacon, ILI9342 screen",
+  "version": "1.0.0",
+  "new_install_prompt_erase": true,
+  "new_install_improv_wait_time": 20,
+  "builds": [
+    {
+      "chipFamily": "ESP32",
+      "ota": {
+        "path": "bandbeacon-cyd-ili9342.ota.bin",
+        "md5": "2eac6dd70f7056057a704dd2609e8d1d",
+        "summary": "Band Beacon 1.0.0",
+        "release_url": "https://realdanielblakely.github.io/builds/beacon/"
+      },
+      "parts": [
+        {
+          "path": "bandbeacon-cyd-ili9342.factory.bin",
+          "offset": 0
+        }
+      ]
+    }
+  ]
+}
