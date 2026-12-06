@@ -1,6 +1,6 @@
 {
   "name": "Wait Sign, ST7789 screen (boards with USB-C)",
-  "version": "1.2.0",
+  "version": "1.2.1",
   "new_install_prompt_erase": true,
   "new_install_improv_wait_time": 20,
   "builds": [
@@ -8,8 +8,8 @@
       "chipFamily": "ESP32",
       "ota": {
         "path": "waitsign-cyd-st7789.ota.bin",
-        "md5": "0a2c20346bf46c2d2c939439c6ea7d71",
-        "summary": "Wait Sign 1.2.0",
+        "md5": "61327d76b62a7cc66f4b325f3de8a123",
+        "summary": "Wait Sign 1.2.1",
         "release_url": "https://realdanielblakely.github.io/builds/waitsign/"
       },
       "parts": [
